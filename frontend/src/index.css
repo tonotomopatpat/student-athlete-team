@@ -1,0 +1,553 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("./assets/fonts/archivo-latin.woff2") format("woff2");
+}
+
+@theme {
+  --font-sans: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --color-page: #f6f3ee;
+  --color-surface: #ffffff;
+  --color-muted: #f1ede6;
+  --color-ink: #1f2328;
+  --color-ink-soft: #5d5a55;
+  --color-line: #e2ddd4;
+  --color-accent: #a51c30;
+  --color-accent-hover: #8d1729;
+  --color-accent-soft: #f7e4e7;
+  --color-on-accent: #ffffff;
+  /* Solid buttons, switch pills and badges: white text sits on these. */
+  --color-accent-fill: #a51c30;
+  --color-accent-fill-hover: #8d1729;
+  /* Calendar marks: study block placed (dot), deadline due (corner flag). */
+  --color-mark-study: #1f9d55;
+  --color-mark-due: #f0b400;
+  --color-ok: #1a7f4b;
+  --color-ok-soft: #e3f3ea;
+  --color-danger: #b42318;
+  --color-danger-soft: #fde8e6;
+  --color-deadline: #ffdf70;
+  --color-deadline-ink: #6b4a00;
+  /* Calendar kinds: always shown with a text label too. */
+  --color-k-class: #2b4c7e;
+  --color-k-class-soft: #e7edf6;
+  --color-k-training: #2f7d5b;
+  --color-k-training-soft: #e3f1ea;
+  --color-k-game: #8a5a00;
+  --color-k-game-soft: #fbefd2;
+  --color-k-exam: #5b3f8f;
+  --color-k-exam-soft: #eee8f7;
+  --color-k-travel: #55595f;
+  --color-k-travel-soft: #eceae6;
+  /* Week load chart (feature 14): checked with the dataviz palette validator, light on white. */
+  --color-viz-study: #ec4647;
+  --color-viz-class: #257de0;
+  --color-viz-training: #00b894;
+  --color-viz-games: #f2a600;
+  --color-viz-other: #8a8d93;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+}
+
+/* Dark theme: same names, so every utility follows. Set by lib/theme.ts (and index.html before first paint). */
+:root[data-theme="dark"] {
+  /* PySports look (feature 13): near-black page, dark-gray tiles, lighter gray raised; borders rare. */
+  --color-page: #060607;
+  --color-surface: #16171b;
+  --color-muted: #23252b;
+  --color-ink: #f4f4f5;
+  --color-ink-soft: #9c9da5;
+  --color-line: #26282d;
+  --color-accent: #ff5c72;
+  --color-accent-hover: #ff8193;
+  --color-accent-soft: #3a1820;
+  --color-on-accent: #ffffff;
+  --color-accent-fill: #d92d47;
+  --color-accent-fill-hover: #c0233b;
+  --color-mark-study: #34c759;
+  --color-mark-due: #ffcc00;
+  --color-ok: #6fcf9b;
+  --color-ok-soft: #183126;
+  --color-danger: #f28b82;
+  --color-danger-soft: #3b1d1b;
+  --color-deadline: #4a3b10;
+  --color-deadline-ink: #f5d77a;
+  --color-k-class: #9db8e6;
+  --color-k-class-soft: #1f2a3c;
+  --color-k-training: #7fcaa4;
+  --color-k-training-soft: #1b3027;
+  --color-k-game: #e9c071;
+  --color-k-game-soft: #362b14;
+  --color-k-exam: #c3aef0;
+  --color-k-exam-soft: #2b2440;
+  --color-k-travel: #b9bcc1;
+  --color-k-travel-soft: #2a2c30;
+  /* Same hues stepped for the dark tile (#16171b); validated in dark mode. */
+  --color-viz-study: #eb6263;
+  --color-viz-class: #338ced;
+  --color-viz-training: #00a888;
+  --color-viz-games: #d28e05;
+  --color-viz-other: #7a7d85;
+  color-scheme: dark;
+}
+
+/* Headings and big numbers: heavy, normal width (feature 13). */
+@utility font-display {
+  font-stretch: 100%;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+@layer base {
+  html {
+    font-size: 106.25%;
+    background: var(--color-page);
+    color: var(--color-ink);
+    color-scheme: light;
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  ::selection {
+    background: var(--color-accent-soft);
+    color: var(--color-ink);
+  }
+  * {
+    scrollbar-color: var(--color-line) transparent;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  h1,
+  h2,
+  h3 {
+    font-stretch: 100%;
+    letter-spacing: -0.01em;
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 0;
+  }
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.4);
+  }
+  /* Big headings read loose at large sizes; tighten them a little more. */
+  h1,
+  h2.text-2xl {
+    letter-spacing: -0.022em;
+  }
+  /* Press feedback: whatever is pressed dims while the finger is down. Replaces the browser's own tap flash. */
+  button,
+  a,
+  summary,
+  label {
+    -webkit-tap-highlight-color: transparent;
+  }
+  :is(button:not(:disabled), a[href], summary, label:has(input:is([type="radio"], [type="checkbox"]):not(:disabled))):active {
+    opacity: 0.7;
+  }
+  /* Entrance only: most dialogs leave the page as soon as they close. */
+  dialog[open] {
+    animation: dialog-in 200ms ease-out;
+  }
+  dialog[open]::backdrop {
+    animation: fade-in 200ms ease-out;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+    scale: 0.98;
+  }
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+}
+
+@layer components {
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  /* Slides in, then fades just before ToastProvider removes it at 5 s. Two animations, so that with reduced
+     motion (near-zero durations) the message still stays on screen until the delay ends. */
+  .toast-motion {
+    animation:
+      toast-in 200ms ease-out both,
+      fade-out 200ms ease-in 4800ms forwards;
+  }
+  /* Subject colors are dark so white text on subject headers reads; as fills and marks on the dark theme they are mixed lighter. */
+  .subject-fill {
+    background-color: var(--subject);
+  }
+  .subject-ink {
+    color: var(--subject);
+  }
+  :root[data-theme="dark"] .subject-fill {
+    background-color: color-mix(in oklab, var(--subject) 45%, white);
+  }
+  :root[data-theme="dark"] .subject-ink {
+    color: color-mix(in oklab, var(--subject) 45%, white);
+  }
+  .label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-ink-soft);
+  }
+}
+
+/* ---- transitions.dev (feature 17) ----
+   Motion from the transitions-dev skill (transitions.dev, free license, no redistribution of the library).
+   Only the motion rules are pasted: the app keeps its own colors and sizes. The JavaScript half is in
+   lib/motion.ts. Each recipe keeps its reduced-motion guard. */
+:root {
+  /* 45 progress bar */
+  --progress-dur: 400ms;
+  --progress-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* 10 success check */
+  --check-opacity-dur: 500ms;
+  --check-rotate-dur: 500ms;
+  --check-rotate-from: 80deg;
+  --check-bob-dur: 500ms;
+  --check-y-amount: 40px;
+  --check-blur-dur: 500ms;
+  --check-blur-from: 10px;
+  --check-path-dur: 500ms;
+  --check-path-delay: 80ms;
+  --check-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --check-ease-opacity: cubic-bezier(0.22, 1, 0.36, 1);
+  --check-ease-rotate: cubic-bezier(0.22, 1, 0.36, 1);
+  --check-ease-bob: cubic-bezier(0.34, 1.35, 0.64, 1);
+  --check-ease-path: cubic-bezier(0.22, 1, 0.36, 1);
+  /* 12 error state shake */
+  --shake-distance: 6px;
+  --shake-overshoot: 4px;
+  --shake-dur-a: 80ms;
+  --shake-dur-b: 60ms;
+  --shake-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* 16 tabs sliding */
+  --tabs-dur: 250ms;
+  --tabs-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* 03 notification badge */
+  --badge-slide-dur: 260ms;
+  --badge-pop-dur: 500ms;
+  --badge-pop-close-dur: 180ms;
+  --badge-fade-dur: 400ms;
+  --badge-fade-close-dur: 180ms;
+  --badge-blur: 2px;
+  --badge-offset-x: -8.2px;
+  --badge-offset-y: 12.4px;
+  --badge-slide-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --badge-pop-ease: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --badge-close-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  /* 25 checkbox check */
+  --check-box: 150ms;
+  --check-draw: 350ms;
+  --check-delay: 0ms;
+  --check-uncheck: 150ms;
+  --check-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* 40 button loading (lib/motion.ts reads the delay and minimum) */
+  --loading-btn-swap: 200ms;
+  --loading-btn-blur: 2px;
+  --loading-btn-scale-from: 0.6;
+  --loading-btn-spin: 700ms;
+  --loading-btn-delay: 300ms;
+  --loading-btn-min: 500ms;
+  --loading-btn-ease: ease-in-out;
+}
+
+@layer components {
+  /* 45 progress bar, on the mastery bar. Width instead of the recipe's scale, so the bar keeps its round
+     ends; the timing is the recipe's. */
+  .t-progress-fill {
+    transition: width var(--progress-dur) var(--progress-ease);
+  }
+
+  /* 10 success check */
+  .t-success-check {
+    display: inline-block;
+    transform-origin: center;
+    opacity: 0;
+    will-change: transform, opacity, filter;
+  }
+  .t-success-check svg {
+    display: block;
+    overflow: visible;
+  }
+  .t-success-check svg path {
+    stroke-dasharray: 20;
+    stroke-dashoffset: 20;
+  }
+  .t-success-check[data-state="in"] {
+    animation:
+      t-check-fade var(--check-opacity-dur) var(--check-ease-opacity) forwards,
+      t-check-rotate var(--check-rotate-dur) var(--check-ease-rotate) forwards,
+      t-check-blur var(--check-blur-dur) var(--check-ease-out) forwards,
+      t-check-bob var(--check-bob-dur) var(--check-ease-bob) forwards;
+  }
+  .t-success-check[data-state="in"] svg path {
+    animation: t-check-draw var(--check-path-dur) var(--check-ease-path) var(--check-path-delay, 0ms) forwards;
+  }
+
+  /* 12 error state shake (the shake only: the message stays until the next try) */
+  .t-input.is-shaking {
+    animation: t-input-shake calc(var(--shake-dur-a) * 2 + var(--shake-dur-b) * 2) linear;
+  }
+
+  /* 16 tabs sliding: the pill under the chosen option; its color and size come from the component. */
+  .t-tabs-pill {
+    width: 0;
+    transform: translateX(0);
+    transition:
+      transform var(--tabs-dur) var(--tabs-ease),
+      width var(--tabs-dur) var(--tabs-ease);
+    will-change: transform, width;
+    pointer-events: none;
+  }
+  .t-tab {
+    transition: color var(--tabs-dur) var(--tabs-ease);
+  }
+
+  /* 03 notification badge: the count slides onto the bell and pops; it shrinks away when read. */
+  .t-badge {
+    position: absolute;
+    top: -6px;
+    right: -8px;
+    pointer-events: none;
+    will-change: transform;
+  }
+  .t-badge[data-open="true"] {
+    animation: t-badge-slide-in var(--badge-slide-dur) var(--badge-slide-ease);
+  }
+  .t-badge-dot {
+    display: block;
+    transform-origin: center;
+    transform: scale(1);
+    opacity: 1;
+    filter: blur(0);
+    transition:
+      transform var(--badge-pop-dur) var(--badge-pop-ease),
+      opacity var(--badge-fade-dur) var(--badge-pop-ease),
+      filter var(--badge-pop-dur) var(--badge-pop-ease);
+    will-change: transform, opacity, filter;
+  }
+  .t-badge[data-open="false"] .t-badge-dot {
+    transform: scale(0);
+    opacity: 0;
+    filter: blur(var(--badge-blur));
+    transition:
+      transform var(--badge-pop-close-dur) var(--badge-close-ease),
+      opacity var(--badge-fade-close-dur) var(--badge-close-ease),
+      filter var(--badge-pop-close-dur) var(--badge-close-ease);
+  }
+
+  /* 25 checkbox check: the box fills, then the tick draws. On a drawn box next to a real (hidden) checkbox,
+     so data-checked replaces the recipe's aria-checked. */
+  .t-check {
+    transition:
+      background var(--check-box) var(--check-ease),
+      box-shadow var(--check-box) var(--check-ease);
+  }
+  .t-check svg path {
+    stroke-dasharray: var(--check-len, 15);
+    stroke-dashoffset: var(--check-len, 15);
+    transition: stroke-dashoffset var(--check-uncheck) var(--check-ease);
+  }
+  .t-check[data-checked="true"] svg path {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset var(--check-draw) var(--check-ease) var(--check-delay);
+  }
+
+  /* 40 button loading: the label keeps the width; the spinner sits on top of it. */
+  .t-loading-btn {
+    position: relative;
+  }
+  .t-loading-btn-label,
+  .t-loading-btn-icon {
+    transition:
+      opacity var(--loading-btn-swap) var(--loading-btn-ease),
+      scale var(--loading-btn-swap) var(--loading-btn-ease),
+      filter var(--loading-btn-swap) var(--loading-btn-ease);
+  }
+  .t-loading-btn-icon {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    scale: var(--loading-btn-scale-from);
+    filter: blur(var(--loading-btn-blur));
+  }
+  .t-loading-btn[data-state="loading"] .t-loading-btn-label {
+    opacity: 0;
+    scale: var(--loading-btn-scale-from);
+    filter: blur(var(--loading-btn-blur));
+  }
+  .t-loading-btn[data-state="loading"] .t-loading-btn-spin {
+    opacity: 1;
+    scale: 1;
+    filter: blur(0);
+  }
+  .t-loading-btn[aria-busy="true"] {
+    cursor: progress;
+  }
+  .t-loading-btn-spin svg {
+    animation: t-loading-btn-spin var(--loading-btn-spin) linear infinite;
+  }
+}
+
+@keyframes t-check-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes t-check-rotate {
+  from {
+    transform: rotate(var(--check-rotate-from));
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+@keyframes t-check-blur {
+  from {
+    filter: blur(var(--check-blur-from));
+  }
+  to {
+    filter: blur(0);
+  }
+}
+@keyframes t-check-bob {
+  from {
+    translate: 0 var(--check-y-amount);
+  }
+  to {
+    translate: 0 0;
+  }
+}
+@keyframes t-check-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes t-badge-slide-in {
+  from {
+    transform: translate(var(--badge-offset-x), var(--badge-offset-y));
+  }
+  to {
+    transform: translate(0, 0);
+  }
+}
+@keyframes t-loading-btn-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes t-input-shake {
+  0% {
+    transform: translateX(0);
+    animation-timing-function: var(--shake-ease);
+  }
+  28.57% {
+    transform: translateX(var(--shake-distance));
+    animation-timing-function: var(--shake-ease);
+  }
+  57.14% {
+    transform: translateX(calc(var(--shake-distance) * -1));
+    animation-timing-function: var(--shake-ease);
+  }
+  78.57% {
+    transform: translateX(var(--shake-overshoot));
+    animation-timing-function: var(--shake-ease);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-progress-fill {
+    transition: none;
+  }
+  .t-success-check {
+    animation: none !important;
+    opacity: 1;
+  }
+  .t-success-check svg path {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+  .t-input {
+    animation: none !important;
+    transform: none !important;
+  }
+  .t-tabs-pill,
+  .t-tab {
+    transition: none !important;
+  }
+  .t-badge,
+  .t-badge-dot {
+    animation: none !important;
+    transition: none !important;
+  }
+  .t-check,
+  .t-check svg path {
+    transition: none !important;
+  }
+  /* The spinner keeps turning: it is the status itself. Only the scale and blur go. */
+  .t-loading-btn-label,
+  .t-loading-btn-icon {
+    scale: none !important;
+    filter: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
