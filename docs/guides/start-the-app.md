@@ -11,7 +11,7 @@ The app has two parts, and both must be running at the same time:
 
 You open the **frontend** address in the browser. The frontend passes every `/api/...` request to the backend for you (set in `frontend/vite.config.ts`), so you never open port 8000 yourself, except for the API docs.
 
-By default the database is a single SQLite file, `backend/data/sideline.db`. You don't need MySQL or Docker to see the app.
+By default the database is a single SQLite file under `backend/data/`. You don't need MySQL or Docker to see the app.
 
 ---
 
@@ -106,7 +106,7 @@ What the settings mean:
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
-| `DATABASE_URL` | `sqlite:///./data/sideline.db` | Where the data lives. SQLite file, path relative to `backend/`. |
+| `DATABASE_URL` | Default SQLite file under `data/` | Where the data lives. SQLite file, path relative to `backend/`. |
 | `SECRET_KEY` | none (required) | Signs login sessions and pseudonymizes exported logs. At least 32 random characters; the app will not start without one. Keep it the same for the whole pilot. |
 | `TIMEZONE` | `Asia/Manila` | Used for the schedule and reminders. |
 | `COOKIE_SECURE` | `false` | Keep `false` on your Mac (plain `http`). `true` only on a real server with `https`. |
@@ -231,7 +231,7 @@ The main pages are in the top bar on a laptop. On a phone, the first five are in
 
 A good first test: in **Subjects**, enroll in a sample subject. In **Plan**, add a class and a training session. Open a topic and answer a few questions, then check **Progress** and **Today**.
 
-Your account and answers are saved in `backend/data/sideline.db`, so they're still there next time.
+Your account and answers are saved in the configured database, so they're still there next time.
 
 ---
 
@@ -254,14 +254,14 @@ With the backend running, open http://127.0.0.1:8000/api/docs. It lists every ba
 Stop the backend first (Ctrl + C), then in `backend/`:
 
 ```bash
-rm data/sideline.db
+db=$(python -m scripts.sqlite_path) && mv -n "$db" "$db.previous"
 ```
 
 ```bash
 python -m app.cli seed-samples
 ```
 
-This deletes **all** local accounts and answers on your Mac. It doesn't affect anyone else.
+This starts a fresh local database. Keep the previous file for recovery. If the destination already exists, stop and choose a different backup name.
 
 ### Open the app on your phone (same Wi-Fi)
 
@@ -309,10 +309,10 @@ From the repo folder (`~/Desktop/thesis/student-athlete`):
 docker compose -f compose.dev.yml up -d
 ```
 
-Then in `backend/.env`, set:
+Then in `backend/.env`, use the user, password and database from `compose.dev.yml` in place of the placeholders below.
 
 ```
-DATABASE_URL=mysql+pymysql://sideline:sideline-dev@127.0.0.1:3306/sideline?charset=utf8mb4
+DATABASE_URL=mysql+pymysql://<user>:<password>@127.0.0.1:3306/<database>?charset=utf8mb4
 ```
 
 Load the samples again (`python -m app.cli seed-samples`) and start the backend as usual. To stop MySQL:
@@ -321,7 +321,7 @@ Load the samples again (`python -m app.cli seed-samples`) and start the backend 
 docker compose -f compose.dev.yml down
 ```
 
-To switch back to SQLite, put the `DATABASE_URL` line back to `sqlite:///./data/sideline.db`.
+To switch back to SQLite, restore your original `DATABASE_URL` or remove the override to use the default file.
 
 ---
 

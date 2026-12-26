@@ -1,4 +1,4 @@
-# Sideline — Student-Athlete Study Needs Survey
+# Student-Athlete Study Needs Survey
 
 **Purpose:** Needs assessment for a study planner designed for student-athletes.  
 **Estimated time:** 10–15 minutes  
@@ -262,7 +262,7 @@ This survey is for research on a study planner for student-athletes. Your answer
 
 ## End
 
-Thank you for your time. Your answers will help design Sideline so it fits real student-athlete schedules and study needs.
+Thank you for your time. Your answers will help design the app so it fits real student-athlete schedules and study needs.
 
 ---
 

@@ -1,5 +1,6 @@
+import { useCampusNow } from "../lib/useCampusNow";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { useMemo, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronLeftIcon, ChevronRightIcon, EditIcon, PlusIcon, TrashIcon } from "../components/Icons";
 import { DayStrip, WeekGrid, useMediaQuery } from "../components/PlanCalendar";
 import { DayList, KIND_ICON, TrialLegend, TrialMonth, dayTitle } from "../components/PlanMonth";
@@ -21,15 +22,15 @@ import { buildAgenda } from "../lib/agenda";
 import { del, patch, post, request, type Commitment, type Requirement, type Schedule } from "../lib/api";
 import { useMe } from "../lib/auth";
 import { DAY_END, DAY_START, monthRange, startOfWeek } from "../lib/calendar";
-import { addDays, formatDateTime, formatDay, formatTime, minutesToClock, startOfDay, toDateInput, toNaiveIso } from "../lib/time";
+import { campusNow, addDays, formatDateTime, formatDay, formatTime, minutesToClock, startOfDay, toDateInput, toNaiveIso } from "../lib/time";
 
 const kindLabel = (kind: string) => KIND_OPTIONS.find((o) => o.value === kind)?.label ?? kind;
 
 function Commitments() {
   const [editing, setEditing] = useState<Commitment | null>(null);
   const commitments = useQuery({ queryKey: ["commitments"], queryFn: () => request<Commitment[]>("/commitments") });
-  const today = toDateInput(new Date());
-  const now = toNaiveIso(new Date());
+  const today = toDateInput(campusNow());
+  const now = toNaiveIso(campusNow());
   // Tap a row to edit it; Delete is inside the edit dialog (feature 15).
   const row = (c: Commitment) => {
     const KindIcon = KIND_ICON[c.kind];
@@ -205,10 +206,20 @@ export function PlanPage() {
   const toast = useToast();
   const me = useMe();
   const wide = useMediaQuery("(min-width: 768px)");
-  const today = useMemo(() => startOfDay(new Date()), []);
+  const today = startOfDay(useCampusNow());
   const [view, setView] = useState<View>("month");
   const [anchor, setAnchor] = useState(today);
   const [selected, setSelected] = useState(today);
+  const previousDay = useRef(today.getTime());
+  const day = today.getTime();
+  useEffect(() => {
+    if (previousDay.current === day) return;
+    if (selected.getTime() === previousDay.current) {
+      setAnchor(new Date(day));
+      setSelected(new Date(day));
+    }
+    previousDay.current = day;
+  }, [day, selected]);
   const [adding, setAdding] = useState<Adding>(null);
   const [openId, setOpenId] = useState<number | null>(null);
 
@@ -253,8 +264,9 @@ export function PlanPage() {
     setView(next);
   };
   const goToday = () => {
-    setAnchor(today);
-    setSelected(today);
+    const current = startOfDay(campusNow());
+    setAnchor(current);
+    setSelected(current);
   };
 
   return (

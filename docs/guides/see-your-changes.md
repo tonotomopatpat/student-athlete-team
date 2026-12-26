@@ -135,7 +135,7 @@ A new file in `backend/migrations/versions/` changes the database tables. The ba
 2. If the pull brought a new migration, back up and update. Use the new migration's number in the backup's name, so an older backup is never overwritten. For example, for `0011_...py`:
 
 ```bash
-cd ~/Desktop/thesis/student-athlete/backend && cp data/sideline.db data/sideline-before-0011.db && .venv/bin/python -m app.cli migrate
+cd ~/Desktop/thesis/student-athlete/backend && db=$(.venv/bin/python -m scripts.sqlite_path) && cp -n "$db" data/before-0011.db && .venv/bin/python -m app.cli migrate
 ```
 
 It ends with `Database schema is up to date.` Then start the backend (3.2).
@@ -149,7 +149,7 @@ If a [run card](../runbook/README.md) covers that update, follow the card instea
 - **Normal reload:** Cmd + R.
 - **Hard reload** (skips the browser's cache; use this if a change still doesn't show): **Cmd + Shift + R**.
 
-You stay signed in after a reload or a backend restart. Your account and data are in `backend/data/sideline.db` and aren't affected.
+You stay signed in after a reload or a backend restart. Your account and data are in the configured database and aren't affected.
 
 ---
 

@@ -45,7 +45,8 @@ def test_notify_alerts_every_account_once(client, student, db):
     client.patch(f"/api/team/announcements/{loud['id']}", json={"title": "App down tonight, 10 to 11 pm"})
     assert alerts(db, loud["id"]) == 2
     titles = [n["title"] for n in other.get("/api/notifications").json()]
-    assert titles.count("App down tonight") == 1
+    assert titles.count("App down tonight, 10 to 11 pm") == 1
+    assert "App down tonight" not in titles
 
 
 def test_edit_and_clear_link(client, student, db):

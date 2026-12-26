@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700">
+  <title>Swimming pool, one lane marked</title>
+  <g fill="none" stroke="#8a8d93" stroke-opacity="0.3" stroke-width="2">
+    <rect x="440" y="215" width="540" height="270" vector-effect="non-scaling-stroke"/>
+    <path d="M440 248.8 H980" stroke-dasharray="3 9" vector-effect="non-scaling-stroke"/>
+    <path d="M440 282.5 H980" stroke-dasharray="3 9" vector-effect="non-scaling-stroke"/>
+    <path d="M440 316.2 H980" stroke-dasharray="3 9" vector-effect="non-scaling-stroke"/>
+    <path d="M440 350.0 H980" stroke-dasharray="3 9" vector-effect="non-scaling-stroke"/>
+    <path d="M440 383.8 H980" stroke-dasharray="3 9" vector-effect="non-scaling-stroke"/>
+    <path d="M440 417.5 H980" stroke-dasharray="3 9" vector-effect="non-scaling-stroke"/>
+    <path d="M440 451.2 H980" stroke-dasharray="3 9" vector-effect="non-scaling-stroke"/>
+    <path d="M494 200 V500" stroke-dasharray="10 8" vector-effect="non-scaling-stroke"/>
+    <path d="M926 200 V500" stroke-dasharray="10 8" vector-effect="non-scaling-stroke"/>
+    <path d="M462 231.9 H958 M462 223.9 V239.9 M958 223.9 V239.9" vector-effect="non-scaling-stroke"/>
+    <path d="M462 265.6 H958 M462 257.6 V273.6 M958 257.6 V273.6" vector-effect="non-scaling-stroke"/>
+    <path d="M462 299.4 H958 M462 291.4 V307.4 M958 291.4 V307.4" vector-effect="non-scaling-stroke"/>
+    <path d="M462 366.9 H958 M462 358.9 V374.9 M958 358.9 V374.9" vector-effect="non-scaling-stroke"/>
+    <path d="M462 400.6 H958 M462 392.6 V408.6 M958 392.6 V408.6" vector-effect="non-scaling-stroke"/>
+    <path d="M462 434.4 H958 M462 426.4 V442.4 M958 426.4 V442.4" vector-effect="non-scaling-stroke"/>
+    <path d="M462 468.1 H958 M462 460.1 V476.1 M958 460.1 V476.1" vector-effect="non-scaling-stroke"/>
+  </g>
+  <g fill="none" stroke="#c8243c" stroke-width="3">
+    <path d="M462 333.1 H958 M462 325.1 V341.1 M958 325.1 V341.1" vector-effect="non-scaling-stroke"/>
+  </g>
+</svg>

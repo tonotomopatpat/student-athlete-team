@@ -18,7 +18,7 @@ import {
 import { Link } from "react-router-dom";
 import { ApiError } from "../lib/api";
 import { useShake, useSlidingPill, useSpinner } from "../lib/motion";
-import { CloseIcon } from "./Icons";
+import { CloseIcon, HideIcon, ShowIcon } from "./Icons";
 
 export function errorMessage(error: unknown): string {
   if (error instanceof ApiError) return error.message;
@@ -131,6 +131,40 @@ export function TextInput({
     <Field label={label} hint={hint} error={error}>
       {({ id, describedBy, invalid }) => (
         <input {...rest} id={id} aria-describedby={describedBy} aria-invalid={invalid || undefined} className={controlClass} />
+      )}
+    </Field>
+  );
+}
+
+/** A password field with a button that shows what was typed (feature 19). */
+export function PasswordInput({
+  label,
+  hint,
+  error,
+  ...rest
+}: { label: string; hint?: string; error?: string } & Omit<InputHTMLAttributes<HTMLInputElement>, "type">) {
+  const [shown, setShown] = useState(false);
+  return (
+    <Field label={label} hint={hint} error={error}>
+      {({ id, describedBy, invalid }) => (
+        <div className="relative">
+          <input
+            {...rest}
+            type={shown ? "text" : "password"}
+            id={id}
+            aria-describedby={describedBy}
+            aria-invalid={invalid || undefined}
+            className={`${controlClass} pr-12`}
+          />
+          <button
+            type="button"
+            onClick={() => setShown((value) => !value)}
+            aria-label={shown ? "Hide password" : "Show password"}
+            className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-lg text-ink-soft hover:text-ink focus-visible:outline-2 focus-visible:outline-accent"
+          >
+            {shown ? <HideIcon className="size-5" /> : <ShowIcon className="size-5" />}
+          </button>
+        </div>
       )}
     </Field>
   );

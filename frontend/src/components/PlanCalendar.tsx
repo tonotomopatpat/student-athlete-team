@@ -1,3 +1,4 @@
+import { useCampusNow } from "../lib/useCampusNow";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Link } from "react-router-dom";
 import type { AgendaDay, AgendaItem } from "../lib/agenda";
@@ -12,7 +13,7 @@ import {
   type Placed,
   type Span,
 } from "../lib/calendar";
-import { formatDay, formatTime, minutesToClock, toDateInput } from "../lib/time";
+import { campusNow, formatDay, formatTime, minutesToClock, toDateInput } from "../lib/time";
 import { DUE, kindLabel, toneOf } from "./tones";
 import { Dialog } from "./ui";
 
@@ -36,16 +37,6 @@ export function useMediaQuery(query: string): boolean {
   );
 }
 
-/** The current time, refreshed every minute. */
-function useNow(): Date {
-  const [now, setNow] = useState(() => new Date());
-  useEffect(() => {
-    const id = window.setInterval(() => setNow(new Date()), 60_000);
-    return () => window.clearInterval(id);
-  }, []);
-  return now;
-}
-
 const minuteNow = (now: Date) => now.getHours() * 60 + now.getMinutes();
 const weekdayShort = (date: Date) => date.toLocaleDateString("en-PH", { weekday: "short" });
 
@@ -66,7 +57,7 @@ interface WeekGridProps {
 }
 
 export function WeekGrid({ days, studyWindow, showHead = true, onAdd, onOpen }: WeekGridProps) {
-  const now = useNow();
+  const now = useCampusNow();
   const todayKey = toDateInput(now);
   const nowMinute = minuteNow(now);
   const showsToday = days.some((day) => day.key === todayKey);
@@ -335,7 +326,7 @@ function Block({ block, ended, onOpen }: { block: Placed<AgendaItem>; ended: boo
 
 /** Day buttons for the phone's one-day view. */
 export function DayStrip({ days, selected, onSelect }: { days: Date[]; selected: string; onSelect: (date: Date) => void }) {
-  const todayKey = toDateInput(new Date());
+  const todayKey = toDateInput(campusNow());
   return (
     <div role="group" aria-label="Day" className="mb-3 grid grid-cols-7 gap-1">
       {days.map((date) => {

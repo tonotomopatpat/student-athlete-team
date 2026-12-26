@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700">
+  <title>Running track, finish line marked</title>
+  <g fill="none" stroke="#8a8d93" stroke-opacity="0.3" stroke-width="2">
+    <path d="M610 260 H810 A90 90 0 0 1 810 440 H610 A90 90 0 0 1 610 260 Z" vector-effect="non-scaling-stroke"/>
+    <path d="M610 246 H810 A104 104 0 0 1 810 454 H610 A104 104 0 0 1 610 246 Z" vector-effect="non-scaling-stroke"/>
+    <path d="M610 232 H810 A118 118 0 0 1 810 468 H610 A118 118 0 0 1 610 232 Z" vector-effect="non-scaling-stroke"/>
+    <path d="M610 218 H810 A132 132 0 0 1 810 482 H610 A132 132 0 0 1 610 218 Z" vector-effect="non-scaling-stroke"/>
+    <path d="M610 204 H810 A146 146 0 0 1 810 496 H610 A146 146 0 0 1 610 204 Z" vector-effect="non-scaling-stroke"/>
+    <path d="M610 190 H810 A160 160 0 0 1 810 510 H610 A160 160 0 0 1 610 190 Z" vector-effect="non-scaling-stroke"/>
+    <path d="M610 176 H810 A174 174 0 0 1 810 524 H610 A174 174 0 0 1 610 176 Z" vector-effect="non-scaling-stroke"/>
+  </g>
+  <g fill="none" stroke="#c8243c" stroke-width="3">
+    <path d="M760 440 V524" vector-effect="non-scaling-stroke"/>
+  </g>
+</svg>

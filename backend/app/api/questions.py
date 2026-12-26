@@ -16,7 +16,7 @@ from app.schemas import (
     ReportIn,
     ReportOut,
 )
-from app.services import assessment, content
+from app.services import assessment, content, recommender
 from app.services.question_import import parse_bulk_text, parse_csv
 
 router = APIRouter(tags=["questions"])
@@ -105,6 +105,8 @@ def delete_question(question_id: int, user: CurrentUser, db: DbSession) -> None:
     )
     if studied:
         assessment.replay_mastery(db, user, topic)
+    if not content.topic_ready(db, user, topic):
+        recommender.cancel_open(db, user, topic)
     db.commit()
 
 
@@ -123,6 +125,8 @@ def _my_report(db: DbSession, user: User, question_id: int) -> QuestionReport | 
 
 def _replayed(db: DbSession, user: User, question: Question, topic: Topic) -> ReportOut:
     mastery = assessment.replay_mastery(db, user, topic)
+    if not content.topic_ready(db, user, topic):
+        recommender.cancel_open(db, user, topic)
     db.commit()
     return ReportOut(
         question_id=question.id,

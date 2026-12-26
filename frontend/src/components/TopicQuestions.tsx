@@ -36,7 +36,7 @@ function useAfterSave() {
   const invalidate = useInvalidate();
   const toast = useToast();
   return async (result: BulkResult) => {
-    await invalidate("my-questions", "topic", "subject", "overview");
+    await invalidate("my-questions", ...REPORT_REFRESH);
     toast(`${result.created} question${result.created === 1 ? "" : "s"} added`);
     return result;
   };
@@ -282,7 +282,7 @@ export function TopicQuestions({ topicId, questionCount }: { topicId: number; qu
   });
   const remove = useMutation({
     mutationFn: (id: number) => del(`/questions/${id}`),
-    onSuccess: () => invalidate("my-questions", "topic", "subject", "overview"),
+    onSuccess: () => invalidate("my-questions", ...REPORT_REFRESH),
     onError: (caught) => toast(errorMessage(caught), "error"),
   });
   return (

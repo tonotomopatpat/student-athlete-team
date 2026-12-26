@@ -26,7 +26,7 @@ export function CatalogCard({
   const toast = useToast();
   const openLink = useRef<HTMLAnchorElement>(null);
   const undoButton = useRef<HTMLButtonElement>(null);
-  const refresh = () => invalidate("subjects", "overview", "subject", "recommendation");
+  const refresh = () => invalidate("subjects", "overview", "subject", "recommendation", "schedule", "progress", "notifications");
   const enroll = useMutation({
     mutationFn: () => post(`/subjects/${subject.id}/enroll`),
     onMutate: () => onToggle?.(subject.id),

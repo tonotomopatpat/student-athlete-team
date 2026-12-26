@@ -36,7 +36,7 @@ function NoteDialog({ subjectId, topicId, open, onClose }: Props & { open: boole
       setTitle("");
       setBody("");
       toast("Material saved");
-      await invalidate("materials", "topic", "subject", "overview");
+      await invalidate("unsorted", "materials", "topic", "subject", "overview");
       onClose();
     },
     onError: (caught) => setError(errorMessage(caught)),
@@ -78,11 +78,12 @@ function MaterialRow({ material }: { material: Material }) {
   const toast = useToast();
   const remove = useMutation({
     mutationFn: () => del(`/materials/${material.id}`),
-    onSuccess: () => invalidate("materials", "topic", "subject", "overview"),
+    onSuccess: () => invalidate("unsorted", "materials", "topic", "subject", "overview"),
     onError: (caught) => toast(errorMessage(caught), "error"),
   });
   const confirmRemove = () => {
-    if (window.confirm(`Delete "${material.title}"?`)) remove.mutate();
+    const scope = material.topic_id === null ? " from the entire subject" : "";
+    if (window.confirm(`Delete "${material.title}"${scope}?`)) remove.mutate();
   };
   return (
     <li className="space-y-2 py-3">
@@ -90,6 +91,7 @@ function MaterialRow({ material }: { material: Material }) {
         <div className="min-w-0 space-y-1">
           <div className="flex flex-wrap gap-2">
             <Chip>{material.kind}</Chip>
+            {material.topic_id === null && <Chip>Subject material</Chip>}
             <MaterialStatus material={material} />
           </div>
           <p className="break-words font-medium">{material.title}</p>
@@ -137,7 +139,7 @@ export function TopicMaterials({ subjectId, topicId }: Props) {
     },
     onSuccess: async () => {
       toast("File uploaded");
-      await invalidate("materials", "topic", "subject", "overview");
+      await invalidate("unsorted", "materials", "topic", "subject", "overview");
     },
     onError: (caught) => toast(errorMessage(caught), "error"),
   });

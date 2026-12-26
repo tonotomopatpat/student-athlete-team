@@ -23,10 +23,16 @@ function Study({ set }: { set: FlashcardSet }) {
   const review = useMutation({
     mutationFn: ({ card, knew }: { card: Flashcard; knew: boolean }) =>
       post(`/flashcard-sets/${set.id}/cards/${card.id}/review`, { knew }),
-    onSuccess: () => void client.invalidateQueries({ queryKey: ["flashcards"] }),
+    onSuccess: () => client.invalidateQueries({ queryKey: ["flashcards"] }),
     onError: (caught) => toast(errorMessage(caught), "error"),
   });
-  const [dueAtStart] = useState(() => shuffle(set.cards.filter((card) => set.due_card_ids.includes(card.id))));
+  const dueCards = () => shuffle(set.cards.filter((card) => set.due_card_ids.includes(card.id)));
+  const [due, setDue] = useState(dueCards);
+  const switchMode = (next: Mode) => {
+    if (review.isPending || next === mode) return;
+    if (next === "due") setDue(dueCards());
+    setMode(next);
+  };
   const options: { value: Mode; label: string }[] = [
     { value: "due", label: `Due today (${set.due_count})` },
     { value: "all", label: `All cards (${set.card_count})` },
@@ -34,8 +40,8 @@ function Study({ set }: { set: FlashcardSet }) {
 
   return (
     <div className="space-y-4">
-      <Segmented label="Cards to study" options={options} value={mode} onChange={setMode} />
-      {mode === "due" && dueAtStart.length === 0 ? (
+      <Segmented label="Cards to study" options={options} value={mode} onChange={switchMode} />
+      {mode === "due" && due.length === 0 ? (
         <div className="rounded-xl bg-surface p-6 text-center" role="status">
           <p className="font-display text-2xl">Nothing is due today</p>
           {set.next_due_on && (
@@ -48,10 +54,10 @@ function Study({ set }: { set: FlashcardSet }) {
       ) : mode === "due" ? (
         <StudyDeck
           key={`${set.updated_at}-due`}
-          cards={dueAtStart}
+          cards={due}
           note="Your answers set when each card comes back. Flashcards do not change your mastery."
           doneNote="Cards you knew come back in a few days. The rest come back tomorrow."
-          onMark={(card, knew) => review.mutate({ card, knew })}
+          onMark={async (card, knew) => { await review.mutateAsync({ card, knew }); }}
           canRestart={false}
         />
       ) : (

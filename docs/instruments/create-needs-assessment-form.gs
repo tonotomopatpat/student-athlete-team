@@ -1,5 +1,5 @@
 /**
- * Creates the Sideline needs-assessment Google Form in your Drive.
+ * Creates the needs-assessment Google Form in your Drive.
  *
  * How to run:
  * 1. Open https://script.google.com
@@ -11,7 +11,7 @@
  * Before distributing: edit college and sport choices to match your school.
  */
 function createNeedsAssessmentForm() {
-  var form = FormApp.create('Sideline — Student-Athlete Study Needs Survey');
+  var form = FormApp.create('Student-Athlete Study Needs Survey');
   form.setDescription(
     'Needs assessment for a study planner designed for student-athletes.\n\n' +
     'This survey is for research. Your answers will be kept confidential under the ' +
@@ -25,7 +25,7 @@ function createNeedsAssessmentForm() {
   form.setLimitOneResponsePerUser(false);
   form.setProgressBar(true);
   form.setConfirmationMessage(
-    'Thank you. Your answers will help design Sideline for real student-athlete schedules and study needs.'
+    'Thank you. Your answers will help design the app for real student-athlete schedules and study needs.'
   );
 
   form.addSectionHeaderItem()

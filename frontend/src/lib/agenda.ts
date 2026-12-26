@@ -43,7 +43,7 @@ export function buildAgenda(schedule: Schedule, from: Date, days: number): Agend
   const add = (item: AgendaItem) => buckets.get(dayKey(item.start))?.push(item);
 
   for (const c of schedule.commitments) {
-    add({
+    const item: AgendaItem = {
       key: `c-${c.commitment_id}-${c.start_at}`,
       kind: "commitment",
       start: c.start_at,
@@ -52,7 +52,13 @@ export function buildAgenda(schedule: Schedule, from: Date, days: number): Agend
       detail: c.kind,
       commitmentKind: c.kind,
       commitmentId: c.commitment_id,
-    });
+    };
+    add(item);
+    // Commitments last at most 24 hours. An end at midnight adds no time to the next day.
+    const midnight = c.end_at.slice(0, 10) + "T00:00:00";
+    if (c.start_at < midnight && c.end_at > midnight) {
+      add({ ...item, key: item.key + "-continued", start: midnight });
+    }
   }
   for (const s of schedule.sessions) {
     if (!s.start_at) continue;

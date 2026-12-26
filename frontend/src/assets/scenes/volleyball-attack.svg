@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700">
+  <title>Volleyball court, attack lines marked</title>
+  <g fill="none" stroke="#8a8d93" stroke-opacity="0.3" stroke-width="2" vector-effect="non-scaling-stroke">
+    <rect x="440" y="215" width="540" height="270" vector-effect="non-scaling-stroke"/>
+    <circle cx="710" cy="185" r="8" vector-effect="non-scaling-stroke"/>
+    <circle cx="710" cy="515" r="8" vector-effect="non-scaling-stroke"/>
+    <path d="M620 215 V0" stroke-dasharray="7 14" vector-effect="non-scaling-stroke"/>
+    <path d="M620 485 V700" stroke-dasharray="7 14" vector-effect="non-scaling-stroke"/>
+    <path d="M800 215 V0" stroke-dasharray="7 14" vector-effect="non-scaling-stroke"/>
+    <path d="M800 485 V700" stroke-dasharray="7 14" vector-effect="non-scaling-stroke"/>
+    <path d="M710 185 V515" vector-effect="non-scaling-stroke"/>
+  </g>
+  <g fill="none" stroke="#c8243c" stroke-width="3" vector-effect="non-scaling-stroke">
+    <path d="M620 215 V485" vector-effect="non-scaling-stroke"/>
+    <path d="M800 215 V485" vector-effect="non-scaling-stroke"/>
+  </g>
+</svg>

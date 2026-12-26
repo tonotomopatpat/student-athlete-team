@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700">
+  <title>Three-lane game map, middle lane marked</title>
+  <g fill="none" stroke="#8a8d93" stroke-opacity="0.3" stroke-width="2">
+    <rect x="490" y="130" width="440" height="440" vector-effect="non-scaling-stroke"/>
+    <rect x="490" y="510" width="60" height="60" vector-effect="non-scaling-stroke"/>
+    <rect x="870" y="130" width="60" height="60" vector-effect="non-scaling-stroke"/>
+    <path d="M520 510 V160 H870" vector-effect="non-scaling-stroke"/>
+    <path d="M550 540 H900 V190" vector-effect="non-scaling-stroke"/>
+    <path d="M490 130 L930 570" stroke-dasharray="4 12" vector-effect="non-scaling-stroke"/>
+    <circle cx="520" cy="400" r="8" vector-effect="non-scaling-stroke"/>
+    <circle cx="520" cy="280" r="8" vector-effect="non-scaling-stroke"/>
+    <circle cx="640" cy="160" r="8" vector-effect="non-scaling-stroke"/>
+    <circle cx="760" cy="160" r="8" vector-effect="non-scaling-stroke"/>
+    <circle cx="660" cy="540" r="8" vector-effect="non-scaling-stroke"/>
+    <circle cx="780" cy="540" r="8" vector-effect="non-scaling-stroke"/>
+    <circle cx="900" cy="420" r="8" vector-effect="non-scaling-stroke"/>
+    <circle cx="900" cy="300" r="8" vector-effect="non-scaling-stroke"/>
+    <circle cx="630" cy="430" r="8" vector-effect="non-scaling-stroke"/>
+    <circle cx="790" cy="270" r="8" vector-effect="non-scaling-stroke"/>
+  </g>
+  <g fill="none" stroke="#c8243c" stroke-width="3">
+    <path d="M545 515 L875 185" vector-effect="non-scaling-stroke"/>
+  </g>
+</svg>

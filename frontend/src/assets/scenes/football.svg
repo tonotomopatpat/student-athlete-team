@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700">
+  <title>Football pitch, centre circle marked</title>
+  <g fill="none" stroke="#8a8d93" stroke-opacity="0.3" stroke-width="2">
+    <rect x="440" y="175" width="540" height="350" vector-effect="non-scaling-stroke"/>
+    <path d="M710 175 V525" vector-effect="non-scaling-stroke"/>
+    <circle cx="710" cy="350" r="3" vector-effect="non-scaling-stroke"/>
+    <rect x="440" y="246.5" width="85" height="207" vector-effect="non-scaling-stroke"/>
+    <rect x="895" y="246.5" width="85" height="207" vector-effect="non-scaling-stroke"/>
+    <rect x="440" y="303" width="28" height="94" vector-effect="non-scaling-stroke"/>
+    <rect x="952" y="303" width="28" height="94" vector-effect="non-scaling-stroke"/>
+    <circle cx="497" cy="350" r="3" vector-effect="non-scaling-stroke"/>
+    <circle cx="923" cy="350" r="3" vector-effect="non-scaling-stroke"/>
+    <path d="M525 312.3 A47 47 0 0 1 525 387.7" vector-effect="non-scaling-stroke"/>
+    <path d="M895 312.3 A47 47 0 0 0 895 387.7" vector-effect="non-scaling-stroke"/>
+    <rect x="428" y="331" width="12" height="38" vector-effect="non-scaling-stroke"/>
+    <rect x="980" y="331" width="12" height="38" vector-effect="non-scaling-stroke"/>
+  </g>
+  <g fill="none" stroke="#c8243c" stroke-width="3">
+    <circle cx="710" cy="350" r="47" vector-effect="non-scaling-stroke"/>
+  </g>
+</svg>

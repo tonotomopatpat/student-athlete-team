@@ -40,7 +40,9 @@ def _other_session_intervals(db: Session, user_id: int, exclude_session_id: int 
 def user_free_slots(
     db: Session, user: User, start: datetime, end: datetime, exclude_session_id: int | None = None
 ) -> list[Interval]:
-    busy = [interval for _, interval in commitment_occurrences(db, user.id, start, end)]
+    # A commitment just outside the search window can still block part of it.
+    gap = timedelta(minutes=user.buffer_minutes)
+    busy = [interval for _, interval in commitment_occurrences(db, user.id, start - gap, end + gap)]
     busy.extend(_other_session_intervals(db, user.id, exclude_session_id))
     return free_slots(busy, start, end, user.study_window_start, user.study_window_end, user.buffer_minutes)
 

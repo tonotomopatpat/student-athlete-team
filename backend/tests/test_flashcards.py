@@ -150,3 +150,11 @@ def test_reviews_are_limited_to_your_own_cards(client, student):
     assert other.post(f"/api/flashcard-sets/{created['id']}/cards/{card}/review", json={"knew": True}).status_code == 404
     second = _create(client, title="Other set")
     assert client.post(f"/api/flashcard-sets/{second['id']}/cards/{card}/review", json={"knew": True}).status_code == 404
+
+
+def test_repeat_review_before_due_does_not_advance_again(client, student):
+    created = _create(client)
+    card_id = created["cards"][0]["id"]
+    first = _review(client, created["id"], card_id, knew=True)
+    assert first["box"] == 2
+    assert _review(client, created["id"], card_id, knew=True) == first

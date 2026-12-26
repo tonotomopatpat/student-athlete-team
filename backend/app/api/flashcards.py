@@ -136,6 +136,8 @@ def review_card(set_id: int, card_id: int, payload: FlashcardReviewIn, user: Cur
         row = FlashcardReview(user_id=user.id, card_id=card.id, review_count=0)
         db.add(row)
     now = now_local()
+    if row.due_on and row.due_on > now.date():
+        return FlashcardReviewOut(card_id=card.id, box=row.box, due_on=row.due_on)
     row.box = leitner.next_box(row.box, payload.knew)
     row.due_on = leitner.due_on(row.box, now.date())
     row.review_count += 1

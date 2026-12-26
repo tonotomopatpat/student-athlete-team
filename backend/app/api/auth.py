@@ -24,7 +24,7 @@ from app.schemas import (
     SettingsIn,
     UserOut,
 )
-from app.services import accounts
+from app.services import accounts, schedule
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -129,8 +129,16 @@ def update_me(payload: SettingsIn, user: CurrentUser, db: DbSession) -> User:
     end = changes.get("study_window_end", user.study_window_end)
     if end - start < 60:
         raise ApiError(422, "invalid_window", "Study window must be at least 60 minutes long.")
+    reschedule = any(
+        key in changes and getattr(user, key) != changes[key]
+        for key in ("study_window_start", "study_window_end", "buffer_minutes")
+    )
     for field, value in changes.items():
         setattr(user, field, value)
+    if reschedule:
+        schedule.recheck_sessions(db, user)
+        db.flush()
+        schedule.replan_unscheduled(db, user)
     db.commit()
     return user
 
@@ -180,7 +188,7 @@ def change_password(payload: ChangePasswordIn, request: Request, response: Respo
 @router.get("/me/export")
 def export_my_data(user: CurrentUser, db: DbSession) -> JSONResponse:
     data = jsonable_encoder(accounts.export_user_data(db, user))
-    return JSONResponse(data, headers={"Content-Disposition": 'attachment; filename="sideline-my-data.json"'})
+    return JSONResponse(data, headers={"Content-Disposition": 'attachment; filename="my-data.json"'})
 
 
 @router.post("/delete-account", status_code=204)

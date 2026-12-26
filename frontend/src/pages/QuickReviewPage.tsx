@@ -35,7 +35,7 @@ export function QuickReviewPage() {
           <QuestionRunner
             key={round}
             questions={set.questions}
-            submit={(answers) => post<SubmitResult>("/assessments/submit", { topic_id: set.topic_id, context: "quick", answers })}
+            submit={(answers, attempt_id) => post<SubmitResult>("/assessments/submit", { topic_id: set.topic_id, context: "quick", answers, attempt_id })}
             onFinished={() =>
               void invalidate("topic", "subject", "overview", "progress", "recommendation", "quick-review-preview")
             }

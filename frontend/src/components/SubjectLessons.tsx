@@ -8,7 +8,7 @@ function UnsortedRow({ section, topics }: { section: UnsortedSection; topics: To
   const toast = useToast();
   const assign = useMutation({
     mutationFn: (topicId: number) => put(`/materials/${section.material_id}/sections/${section.id}`, { topic_id: topicId }),
-    onSuccess: () => invalidate("unsorted"),
+    onSuccess: () => invalidate("unsorted", "materials"),
     onError: (caught) => toast(errorMessage(caught), "error"),
   });
   const label = section.title || "Untitled part";

@@ -1,6 +1,6 @@
 import type { AgendaDay, AgendaItem } from "../lib/agenda";
 import type { CommitmentKind } from "../lib/api";
-import { formatDay, formatTime, parseNaive, toDateInput } from "../lib/time";
+import { campusNow, formatDay, formatTime, parseNaive, toDateInput } from "../lib/time";
 import { ClassIcon, DeadlineIcon, ExamIcon, GameIcon, OtherIcon, StopwatchIcon, StudyIcon, TrainingIcon, TravelIcon, type AppIcon } from "./Icons";
 import { kindLabel } from "./tones";
 import { Pill, Row } from "./ui";
@@ -81,7 +81,7 @@ export function TrialMonth({
   compact: boolean;
   onSelect: (date: Date) => void;
 }) {
-  const todayKey = toDateInput(new Date());
+  const todayKey = toDateInput(campusNow());
   const selectedDay = days.find((day) => day.key === selected);
   // Drop trailing weeks that hold no day of this month.
   const lastInMonth = days.reduce((last, day, index) => (day.date.getMonth() === month ? index : last), 0);

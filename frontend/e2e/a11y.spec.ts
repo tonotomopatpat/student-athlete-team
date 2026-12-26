@@ -23,7 +23,7 @@ for (const viewport of [
 
     await page.getByLabel("Full name").fill("Ana Lim");
     await page.getByLabel("Email").fill(`ana.${viewport.name}.${Date.now()}@example.com`);
-    await page.getByLabel("Password").fill("correct-horse-battery");
+    await page.getByLabel("Password", { exact: true }).fill("correct-horse-battery");
     await page.getByRole("button", { name: "Create account" }).click();
     await expect(page).toHaveURL(/\/today$/);
     await expectNoViolations(page, "today empty");

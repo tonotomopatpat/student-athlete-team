@@ -25,8 +25,8 @@ LongText = Text().with_variant(mysql.MEDIUMTEXT(), "mysql")
 
 COMMITMENT_KINDS = ("class", "exam", "training", "competition", "travel", "other")
 ACTIVITY_TYPES = ("review_material", "practice", "quiz", "revisit")
-SESSION_STATUSES = ("scheduled", "completed", "skipped", "needs_reschedule")
-RECOMMENDATION_STATUSES = ("pending", "started", "completed", "skipped")
+SESSION_STATUSES = ("scheduled", "completed", "skipped", "cancelled", "needs_reschedule")
+RECOMMENDATION_STATUSES = ("pending", "started", "completed", "skipped", "cancelled")
 RESPONSE_CONTEXTS = ("diagnostic", "practice", "quiz", "revisit", "self", "quick")
 EXTRACTION_STATUSES = ("pending", "ok", "failed", "needs_review")
 GENERATION_JOB_STATUSES = ("queued", "running", "done", "failed")
@@ -239,6 +239,18 @@ class QCell(Base):
     action: Mapped[str] = mapped_column(String(30), primary_key=True)
     q_value: Mapped[float] = mapped_column(Double)
     visits: Mapped[int] = mapped_column(Integer, default=0)
+
+
+class QuizReceipt(Base):
+    """One committed result per student and quiz attempt."""
+
+    __tablename__ = "quiz_receipts"
+
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    attempt_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    topic_id: Mapped[int] = mapped_column(ForeignKey("topics.id", ondelete="CASCADE"))
+    request: Mapped[dict] = mapped_column(JSON)
+    result: Mapped[dict] = mapped_column(JSON)
 
 
 class Recommendation(Base):

@@ -22,8 +22,9 @@ export function AssessmentPage() {
   });
   if (!valid) return <Navigate to="/learn" replace />;
 
-  const submit = (answers: { question_id: number; chosen_index: number }[]) =>
+  const submit = (answers: { question_id: number; chosen_index: number }[], attempt_id: string) =>
     post<SubmitResult>("/assessments/submit", {
+      attempt_id,
       topic_id: Number(topicId),
       context: mode === "diagnostic" ? "diagnostic" : "self",
       answers,

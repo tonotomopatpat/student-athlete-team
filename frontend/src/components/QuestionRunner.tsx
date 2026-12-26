@@ -5,19 +5,46 @@ import { Button, FormError, Mastery, errorMessage } from "./ui";
 
 interface Props {
   questions: QuestionPublic[];
-  submit: (answers: { question_id: number; chosen_index: number }[]) => Promise<SubmitResult>;
+  submit: (answers: { question_id: number; chosen_index: number }[], attemptId: string) => Promise<SubmitResult>;
   onFinished?: (result: SubmitResult) => void;
   doneAction: ReactNode;
+  draftKey?: string;
 }
 
 const LETTERS = "ABCDEF";
 
-export function QuestionRunner({ questions, submit, onFinished, doneAction }: Props) {
-  const [index, setIndex] = useState(0);
-  const [chosen, setChosen] = useState<Record<number, number>>({});
+function readDraft(key: string | undefined, questions: QuestionPublic[]) {
+  if (!key) return null;
+  try {
+    const draft = JSON.parse(sessionStorage.getItem(key) ?? "null");
+    if (!draft || draft.ids !== questions.map(q => q.id).join(",") || !questions[draft.index]) return null;
+    return { index: Number(draft.index), chosen: draft.chosen as Record<number, number> };
+  } catch {
+    return null;
+  }
+}
+
+export function QuestionRunner({ questions, submit, onFinished, doneAction, draftKey }: Props) {
+  const [draft] = useState(() => readDraft(draftKey, questions));
+  const [index, setIndex] = useState(draft?.index ?? 0);
+  const [chosen, setChosen] = useState<Record<number, number>>(draft?.chosen ?? {});
+  // getRandomValues also works on a phone connected to a local HTTP dev server.
+  const [attemptId] = useState(() =>
+    Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) => byte.toString(16).padStart(2, "0")).join(""),
+  );
   const [result, setResult] = useState<SubmitResult | null>(null);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!draftKey) return;
+    try {
+      if (result) sessionStorage.removeItem(draftKey);
+      else sessionStorage.setItem(draftKey, JSON.stringify({ ids: questions.map(q => q.id).join(","), index, chosen }));
+    } catch {
+      // Storage may be disabled. The current activity still works in memory.
+    }
+  }, [draftKey, questions, index, chosen, result]);
 
   if (result) return <Results questions={questions} chosen={chosen} result={result} doneAction={doneAction} />;
 
@@ -29,7 +56,7 @@ export function QuestionRunner({ questions, submit, onFinished, doneAction }: Pr
     setPending(true);
     setError(null);
     try {
-      const outcome = await submit(questions.map((q) => ({ question_id: q.id, chosen_index: chosen[q.id] })));
+      const outcome = await submit(questions.map((q) => ({ question_id: q.id, chosen_index: chosen[q.id] })), attemptId);
       setResult(outcome);
       onFinished?.(outcome);
     } catch (caught) {
@@ -54,7 +81,7 @@ export function QuestionRunner({ questions, submit, onFinished, doneAction }: Pr
           ))}
         </div>
       </div>
-      <fieldset className="space-y-3">
+      <fieldset disabled={pending || !!error} className="space-y-3">
         <legend className="mb-3 text-xl font-bold leading-snug">{question.text}</legend>
         {question.choices.map((choice, choiceIndex) => {
           const selected = chosen[question.id] === choiceIndex;
@@ -80,7 +107,7 @@ export function QuestionRunner({ questions, submit, onFinished, doneAction }: Pr
       </fieldset>
       <FormError message={error} />
       <div className="flex justify-between gap-3">
-        <Button variant="secondary" disabled={index === 0} onClick={() => setIndex(index - 1)}>
+        <Button variant="secondary" disabled={pending || !!error || index === 0} onClick={() => setIndex(index - 1)}>
           Back
         </Button>
         {isLast ? (
@@ -108,6 +135,7 @@ function Results({
   chosen: Record<number, number>;
   result: SubmitResult;
   doneAction: ReactNode;
+  draftKey?: string;
 }) {
   const byId = new Map(result.results.map((r) => [r.question_id, r]));
   const delta = Math.round((result.mastery_after - result.mastery_before) * 100);

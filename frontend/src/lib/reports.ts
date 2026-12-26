@@ -7,7 +7,7 @@ export const REPORT_REASON_LABEL: Record<ReportReason, string> = {
 };
 
 /** Query keys that change when a report is sent or undone. Quiz questions are left alone so results stay on screen. */
-export const REPORT_REFRESH = ["topic", "subject", "overview", "progress", "recommendation", "reported-questions"];
+export const REPORT_REFRESH = ["schedule", "notifications", "quick-review-preview", "topic", "subject", "overview", "progress", "recommendation", "reported-questions"];
 
 export const sendReport = (questionId: number, reason: ReportReason, note: string) =>
   post<ReportResult>(`/questions/${questionId}/report`, { reason, note });

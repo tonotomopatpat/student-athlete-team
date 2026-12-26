@@ -69,3 +69,16 @@ describe("summarizeDay", () => {
     expect(summarizeDay(days[2].items)).toBe("Nothing scheduled today.");
   });
 });
+
+it("shows overnight travel after midnight but excludes a trip ending at midnight", () => {
+  const trip = { commitment_id: 3, kind: "travel" as const, title: "Travel", start_at: "2026-03-01T23:30:00" };
+  const [today] = buildAgenda({
+    commitments: [
+      { ...trip, end_at: "2026-03-02T01:00:00" },
+      { ...trip, commitment_id: 4, end_at: "2026-03-02T00:00:00" },
+    ],
+    sessions: [], requirements: [],
+  }, new Date(2026, 2, 2), 1);
+  expect(today.items).toHaveLength(1);
+  expect(today.items[0]).toMatchObject({ start: "2026-03-02T00:00:00", end: "2026-03-02T01:00:00", commitmentId: 3 });
+});

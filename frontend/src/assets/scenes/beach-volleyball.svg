@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700">
+  <title>Beach volleyball court, net marked</title>
+  <g fill="none" stroke="#8a8d93" stroke-opacity="0.3" stroke-width="2">
+    <rect x="450" y="218" width="528" height="264" vector-effect="non-scaling-stroke"/>
+    <circle cx="714" cy="188" r="8" vector-effect="non-scaling-stroke"/>
+    <circle cx="714" cy="512" r="8" vector-effect="non-scaling-stroke"/>
+  </g>
+  <g fill="none" stroke="#c8243c" stroke-width="3">
+    <path d="M714 188 V512" vector-effect="non-scaling-stroke"/>
+  </g>
+</svg>

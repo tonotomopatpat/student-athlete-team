@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700">
+  <title>Badminton court, net marked</title>
+  <g fill="none" stroke="#8a8d93" stroke-opacity="0.3" stroke-width="2">
+    <rect x="442" y="228" width="536" height="244" vector-effect="non-scaling-stroke"/>
+    <path d="M442 246 H978" vector-effect="non-scaling-stroke"/>
+    <path d="M442 454 H978" vector-effect="non-scaling-stroke"/>
+    <path d="M631 228 V472" vector-effect="non-scaling-stroke"/>
+    <path d="M789 228 V472" vector-effect="non-scaling-stroke"/>
+    <path d="M472 228 V472" vector-effect="non-scaling-stroke"/>
+    <path d="M948 228 V472" vector-effect="non-scaling-stroke"/>
+    <path d="M442 350 H631" vector-effect="non-scaling-stroke"/>
+    <path d="M789 350 H978" vector-effect="non-scaling-stroke"/>
+    <circle cx="710" cy="214" r="7" vector-effect="non-scaling-stroke"/>
+    <circle cx="710" cy="486" r="7" vector-effect="non-scaling-stroke"/>
+  </g>
+  <g fill="none" stroke="#c8243c" stroke-width="3">
+    <path d="M710 214 V486" vector-effect="non-scaling-stroke"/>
+  </g>
+</svg>

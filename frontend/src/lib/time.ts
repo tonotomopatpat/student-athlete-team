@@ -1,3 +1,14 @@
+// The API sends campus wall-clock timestamps without an offset. Use the same
+// representation for "now" even when the student's device is set to another zone.
+const campusClock = new Intl.DateTimeFormat("sv-SE", {
+  timeZone: "Asia/Manila", year: "numeric", month: "2-digit", day: "2-digit",
+  hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23",
+});
+
+export function campusNow(): Date {
+  return new Date(campusClock.format(Date.now()).replace(" ", "T"));
+}
+
 const pad = (value: number) => String(value).padStart(2, "0");
 
 /** The API stores campus-local wall-clock time without an offset; these helpers keep it that way. */
@@ -66,7 +77,7 @@ export function greeting(date: Date): string {
   return "Good evening";
 }
 
-export function relativeDay(value: string, now: Date = new Date()): string {
+export function relativeDay(value: string, now: Date = campusNow()): string {
   const diff = Math.round((startOfDay(parseNaive(value)).getTime() - startOfDay(now).getTime()) / 86_400_000);
   if (diff === 0) return "Today";
   if (diff === 1) return "Tomorrow";

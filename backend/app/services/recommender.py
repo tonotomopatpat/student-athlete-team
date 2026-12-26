@@ -2,7 +2,7 @@ import random
 from dataclasses import dataclass
 from datetime import datetime
 
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -25,6 +25,7 @@ from app.ml.qlearning import (
 from app.models import (
     Enrollment,
     Material,
+    Notification,
     QCell,
     Recommendation,
     Requirement,
@@ -157,6 +158,22 @@ _EMPTY_MESSAGES = {
 }
 
 
+def cancel_open(db: Session, user: User, topic: Topic) -> None:
+    """Retire invalid work without charging the student a skip or changing rewards."""
+    for item in db.scalars(select(Recommendation).where(
+        Recommendation.user_id == user.id, Recommendation.topic_id == topic.id,
+        Recommendation.status.in_(OPEN_STATUSES),
+    )):
+        item.status = "cancelled"
+        keys = [f"rec:{item.id}", f"unplaced-rec:{item.id}"]
+        if item.session:
+            item.session.status = "cancelled"
+            keys.append(f"unplaced:{item.session.id}")
+            if item.session.start_at:
+                keys.append(f"session:{item.session.id}:{item.session.start_at.isoformat()}:reminder")
+        db.execute(delete(Notification).where(Notification.user_id == user.id, Notification.event_key.in_(keys)))
+
+
 def current_open(db: Session, user: User) -> Recommendation | None:
     return db.scalar(
         select(Recommendation)
@@ -270,9 +287,15 @@ def reason_text(recommendation: Recommendation) -> str:
 
 
 def start_activity(db: Session, user: User, recommendation: Recommendation) -> tuple[list[Material], list]:
+    if recommendation.status == "cancelled":
+        raise conflict("activity_unavailable", "This activity is no longer available. Return to Today for a new one.")
     if recommendation.status not in OPEN_STATUSES:
         raise conflict("already_finished", "This activity is already finished.")
     topic = db.get(Topic, recommendation.topic_id)
+    if not content.is_enrolled(db, user, topic.subject_id) or not content.topic_ready(db, user, topic):
+        cancel_open(db, user, topic)
+        db.commit()
+        raise conflict("activity_unavailable", "This activity is no longer available. Return to Today for a new one.")
     mastery = content.get_mastery(db, user, topic)
     if recommendation.status == "pending":
         recommendation.status = "started"
@@ -284,7 +307,8 @@ def start_activity(db: Session, user: User, recommendation: Recommendation) -> t
         materials = list(db.scalars(content.material_query(user, topic).order_by(Material.created_at.desc())).all())
     count = ACTIVITY_QUESTIONS[activity]
     if count:
-        questions = assessment.practice_questions(db, user, topic, count)
+        # Reopening a started activity should preserve the order among equally practiced questions.
+        questions = assessment.practice_questions(db, user, topic, count, random.Random(recommendation.id))
     db.commit()
     return materials, questions
 

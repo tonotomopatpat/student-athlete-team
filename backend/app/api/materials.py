@@ -43,7 +43,8 @@ def list_materials(subject_id: int, user: CurrentUser, db: DbSession, topic_id: 
     content.get_visible_subject(db, user, subject_id)
     query = select(Material).where(Material.subject_id == subject_id, Material.uploader_id == user.id)
     if topic_id is not None:
-        query = query.where(Material.topic_id == topic_id)
+        assigned = select(MaterialSection.material_id).where(MaterialSection.topic_id == topic_id)
+        query = query.where((Material.topic_id == topic_id) | (Material.id.in_(assigned)))
     return list(db.scalars(query.order_by(Material.created_at.desc())).all())
 
 

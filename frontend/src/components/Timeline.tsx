@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { timeState, type AgendaDay, type AgendaItem } from "../lib/agenda";
-import { formatDay, formatTime, relativeDay, toNaiveIso } from "../lib/time";
+import { campusNow, formatDay, formatTime, relativeDay, toNaiveIso } from "../lib/time";
 import { toneOf } from "./tones";
 import { subjectVar } from "./ui";
 import { useSubjectColor } from "./useSubjectColor";
@@ -72,7 +72,7 @@ function ItemBlock({ item, marker, color }: { item: AgendaItem; marker: Marker; 
 
 export function Timeline({ days, emptyLabel = "Nothing scheduled" }: { days: AgendaDay[]; emptyLabel?: string }) {
   const colorOf = useSubjectColor();
-  const now = toNaiveIso(new Date());
+  const now = toNaiveIso(campusNow());
   const next = days.flatMap((day) => day.items).find((item) => timeState(item, now) === "upcoming");
   const markerFor = (item: AgendaItem): Marker => {
     const state = timeState(item, now);

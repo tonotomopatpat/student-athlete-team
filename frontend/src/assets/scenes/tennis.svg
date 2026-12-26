@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700">
+  <title>Tennis court, net marked</title>
+  <g fill="none" stroke="#8a8d93" stroke-opacity="0.3" stroke-width="2">
+    <rect x="442" y="226" width="535" height="247" vector-effect="non-scaling-stroke"/>
+    <path d="M442 257 H977" vector-effect="non-scaling-stroke"/>
+    <path d="M442 442 H977" vector-effect="non-scaling-stroke"/>
+    <path d="M566 257 V442" vector-effect="non-scaling-stroke"/>
+    <path d="M854 257 V442" vector-effect="non-scaling-stroke"/>
+    <path d="M566 350 H854" vector-effect="non-scaling-stroke"/>
+    <path d="M442 350 H452" vector-effect="non-scaling-stroke"/>
+    <path d="M967 350 H977" vector-effect="non-scaling-stroke"/>
+    <circle cx="710" cy="205" r="6" vector-effect="non-scaling-stroke"/>
+    <circle cx="710" cy="495" r="6" vector-effect="non-scaling-stroke"/>
+  </g>
+  <g fill="none" stroke="#c8243c" stroke-width="3">
+    <path d="M710 205 V495" vector-effect="non-scaling-stroke"/>
+  </g>
+</svg>

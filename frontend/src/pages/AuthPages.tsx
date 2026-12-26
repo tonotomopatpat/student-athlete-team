@@ -1,25 +1,34 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState, type FormEvent } from "react";
 import { Link, Navigate, useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import { Footer } from "../components/Footer";
-import { Button, FormError, TextInput, errorMessage } from "../components/ui";
+import { SportScenes } from "../components/SportScenes";
+import { Button, FormError, PasswordInput, TextInput, errorMessage } from "../components/ui";
 import { post, type User } from "../lib/api";
 import { useMe } from "../lib/auth";
 
 function AuthLayout({ title, intro, children }: { title: string; intro: string; children: React.ReactNode }) {
+  const [typing, setTyping] = useState(false);
   return (
-    <div className="flex min-h-dvh flex-col">
-      <main className="mx-auto w-full max-w-sm flex-1 px-5 py-12 lg:py-20">
-        <p className="text-2xl font-extrabold [font-stretch:100%]">Thesis</p>
-        <p className="mt-1 text-sm text-ink-soft">{intro}</p>
-        <section aria-labelledby="auth-title" className="mt-6 rounded-xl bg-surface p-6">
-          <h1 id="auth-title" className="mb-5 text-xl font-bold">
+    <div className="grid min-h-dvh lg:grid-cols-[3fr_2fr]">
+      <main
+        className="order-2 flex flex-col bg-surface"
+        onFocus={() => setTyping(true)}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setTyping(false);
+        }}
+      >
+        <section aria-labelledby="auth-title" className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center px-5 py-10">
+          <h1 id="auth-title" className="font-display text-3xl">
             {title}
           </h1>
-          {children}
+          <p className="mt-2 text-ink-soft">{intro}</p>
+          <div className="mt-6">{children}</div>
         </section>
+        <p className="px-5 pb-6 text-center text-sm text-ink-soft">An undergraduate thesis project for student-athletes at Arellano University.</p>
       </main>
-      <Footer signedIn={false} />
+      <div className="order-1">
+        <SportScenes hold={typing} />
+      </div>
     </div>
   );
 }
@@ -44,25 +53,28 @@ export function LoginPage() {
   const login = useAuthSubmit("/auth/login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [tried, setTried] = useState(false);
   if (me.data) return <Navigate to="/today" replace />;
+  const missing = tried && (!email || !password);
   const submit = (event: FormEvent) => {
     event.preventDefault();
+    setTried(true);
+    if (!email || !password) return;
     login.mutate({ email, password });
   };
   return (
     <AuthLayout title="Sign in" intro="Your study plan, built around practice, games and class.">
       <form onSubmit={submit} className="space-y-4" noValidate>
-        <FormError message={login.isError ? errorMessage(login.error) : null} />
+        <FormError message={missing ? "Enter your email and password." : login.isError ? errorMessage(login.error) : null} />
         <TextInput label="Email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
-        <TextInput
+        <PasswordInput
           label="Password"
-          type="password"
           autoComplete="current-password"
           required
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
-        <Button type="submit" loading={login.isPending} className="w-full" disabled={!email || !password}>
+        <Button type="submit" loading={login.isPending} className="w-full">
           Sign in
         </Button>
       </form>
@@ -100,9 +112,8 @@ export function RegisterPage() {
         <TextInput label="Full name" autoComplete="name" required value={form.name} onChange={set("name")} />
         <TextInput label="Email" type="email" autoComplete="email" required value={form.email} onChange={set("email")} />
         <TextInput label="Sport (optional)" value={form.sport} onChange={set("sport")} placeholder="e.g. Basketball" />
-        <TextInput
+        <PasswordInput
           label="Password"
-          type="password"
           autoComplete="new-password"
           required
           value={form.password}
@@ -173,9 +184,8 @@ export function ResetPasswordPage() {
       {token ? (
         <form onSubmit={submit} className="space-y-4" noValidate>
           <FormError message={reset.isError ? errorMessage(reset.error) : null} />
-          <TextInput
+          <PasswordInput
             label="New password"
-            type="password"
             autoComplete="new-password"
             required
             value={password}

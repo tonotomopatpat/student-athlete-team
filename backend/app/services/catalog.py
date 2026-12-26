@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 from app.core.errors import ApiError, bad_request, conflict
 from app.models import Enrollment, Subject, Topic, TopicMastery, User
 from app.schemas import SubjectDetailOut, SubjectIn, SubjectOut, SubjectPatch, TopicOut
-from app.services import content, ingestion
+from app.services import content, ingestion, recommender
 from app.services.categories import normalize_category
 from app.services.materials import delete_stored_files_for_subject
 
@@ -139,6 +139,11 @@ def unenroll(db: Session, user: User, subject_id: int) -> Subject:
         raise conflict("own_subject", "Delete your own subject instead of leaving it.")
     enrollment = db.scalar(select(Enrollment).where(Enrollment.user_id == user.id, Enrollment.subject_id == subject.id))
     if enrollment:
+        item = recommender.current_open(db, user)
+        if item:
+            topic = db.get(Topic, item.topic_id)
+            if topic.subject_id == subject.id:
+                recommender.cancel_open(db, user, topic)
         db.delete(enrollment)
         db.commit()
     return subject

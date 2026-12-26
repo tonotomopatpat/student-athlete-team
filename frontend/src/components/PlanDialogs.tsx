@@ -1,7 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 import { useState, type FormEvent } from "react";
 import { del, patch, post, put, type Commitment, type CommitmentKind, type Requirement } from "../lib/api";
-import { toDateInput } from "../lib/time";
+import { campusNow, toDateInput } from "../lib/time";
 import { Button, Dialog, FormError, SelectInput, TextInput, errorMessage, useInvalidate, useToast } from "./ui";
 
 export const KIND_OPTIONS: { value: CommitmentKind; label: string }[] = [
@@ -29,7 +29,7 @@ export function CommitmentDialog({ open, onClose, initial, preset }: CommitmentD
   const toast = useToast();
   const [title, setTitle] = useState(initial?.title ?? "");
   const [kind, setKind] = useState<CommitmentKind>(initial?.kind ?? "training");
-  const [date, setDate] = useState(initial ? datePart(initial.start_at) : (preset?.date ?? toDateInput(new Date())));
+  const [date, setDate] = useState(initial ? datePart(initial.start_at) : (preset?.date ?? toDateInput(campusNow())));
   const [start, setStart] = useState(initial ? timePart(initial.start_at) : (preset?.start ?? "16:00"));
   const [end, setEnd] = useState(initial ? timePart(initial.end_at) : (preset?.end ?? "18:00"));
   const [weekly, setWeekly] = useState(initial?.repeat_weekly ?? false);
@@ -132,7 +132,7 @@ export function RequirementDialog({ open, onClose, initial }: { open: boolean; o
   const invalidate = useInvalidate();
   const toast = useToast();
   const [title, setTitle] = useState(initial?.title ?? "");
-  const [date, setDate] = useState(initial ? datePart(initial.due_at) : toDateInput(new Date()));
+  const [date, setDate] = useState(initial ? datePart(initial.due_at) : toDateInput(campusNow()));
   const [time, setTime] = useState(initial ? timePart(initial.due_at) : "17:00");
   const [error, setError] = useState<string | null>(null);
   const save = useMutation({

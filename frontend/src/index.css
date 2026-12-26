@@ -551,3 +551,30 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Sign-in sport scenes (feature 19): one court at a time, cross-fading. */
+@layer components {
+  .t-scene {
+    opacity: 0;
+    scale: 1.03;
+    transition:
+      opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
+      scale 1400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .t-scene[data-active="true"] {
+    opacity: 1;
+    scale: 1;
+  }
+  .t-scene-headline {
+    font-stretch: 75%;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-scene {
+    transition: none !important;
+    scale: none !important;
+  }
+}

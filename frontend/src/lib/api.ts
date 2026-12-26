@@ -204,7 +204,7 @@ export interface Recommendation {
   subject_name: string;
   activity_type: ActivityType;
   reason: string;
-  status: "pending" | "started" | "completed" | "skipped";
+  status: "pending" | "started" | "completed" | "skipped" | "cancelled";
   duration_minutes: number;
   start_at: string | null;
   end_at: string | null;

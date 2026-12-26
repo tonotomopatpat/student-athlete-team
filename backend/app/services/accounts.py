@@ -69,11 +69,11 @@ def start_password_reset(db: Session, email: str) -> tuple[str, str] | None:
 
 def send_reset_email(email: str, link: str) -> None:
     body = (
-        "Someone asked to reset the password for your Sideline account.\n\n"
+        "Someone asked to reset the password for your account.\n\n"
         f"Set a new password here (the link works once, for {RESET_MINUTES} minutes):\n{link}\n\n"
         "If this wasn't you, ignore this email. Your password stays the same."
     )
-    send_mail(email, "Reset your Sideline password", body)
+    send_mail(email, "Reset your password", body)
 
 
 def use_reset_token(db: Session, token: str) -> User | None:

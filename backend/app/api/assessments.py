@@ -1,10 +1,12 @@
 from typing import Literal
 
 from fastapi import APIRouter, Query
+from sqlalchemy.exc import IntegrityError
 
 from app.api.deps import CurrentUser, DbSession
 from app.core.errors import conflict
 from app.ml.bkt import is_mastered
+from app.models import QuizReceipt
 from app.schemas import AnswerResult, QuestionPublic, QuickReviewOut, SubmitIn, SubmitOut
 from app.services import assessment, content, quick_review
 
@@ -82,7 +84,28 @@ def get_quick_review(user: CurrentUser, db: DbSession) -> QuickReviewOut:
 @router.post("/assessments/submit", response_model=SubmitOut)
 def submit_assessment(payload: SubmitIn, user: CurrentUser, db: DbSession) -> SubmitOut:
     topic = content.get_visible_topic(db, user, payload.topic_id)
+    receipt = None
+    if payload.attempt_id is not None:
+        key = (user.id, str(payload.attempt_id))
+        request = payload.model_dump(mode="json")
+        receipt = QuizReceipt(user_id=user.id, attempt_id=key[1], topic_id=topic.id, request=request, result={})
+        db.add(receipt)
+        try:
+            # Claim the attempt before grading. A concurrent retry waits for this transaction.
+            db.flush()
+        except IntegrityError:
+            db.rollback()
+            previous = db.get(QuizReceipt, key)
+            if previous is None:
+                raise
+            if previous.request != request:
+                raise conflict("attempt_changed", "This quiz was already submitted with different answers.")
+            return SubmitOut.model_validate(previous.result)
+
     _require_enrolled_and_ready(db, user, topic)
     result = assessment.submit_answers(db, user, topic, payload.context, payload.answers)
+    output = result_payload(topic.id, result)
+    if receipt is not None:
+        receipt.result = output.model_dump(mode="json")
     db.commit()
-    return result_payload(topic.id, result)
+    return output

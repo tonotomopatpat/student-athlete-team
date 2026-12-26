@@ -1,5 +1,6 @@
+import { useCampusNow } from "../lib/useCampusNow";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { averageMastery, subjectColor } from "../lib/subjects";
 import { topicAction } from "../components/CourseLayout";
@@ -29,7 +30,7 @@ import { freshest, type Announcement } from "../lib/announcements";
 import { post, request, type Recommendation, type Requirement, type Schedule, type SubjectDetail, type Topic } from "../lib/api";
 import type { FlashcardSetSummary } from "../lib/flashcards";
 import { splitTopics } from "../lib/topics";
-import { addDays, formatDateTime, formatDay, formatTime, relativeDay, startOfDay, toNaiveIso } from "../lib/time";
+import { campusNow, addDays, formatDateTime, formatDay, formatTime, relativeDay, startOfDay, toNaiveIso } from "../lib/time";
 
 function StudyNext({ recommendation }: { recommendation: Recommendation | null }) {
   const invalidate = useInvalidate();
@@ -281,11 +282,13 @@ const plural = (count: number, noun: string) => `${count} ${noun}${count === 1 ?
 function DayPills({ items, cardsDue }: { items: AgendaItem[]; cardsDue: number }) {
   const commitments = items.filter((item) => item.kind === "commitment");
   const count = (kind: string) => commitments.filter((item) => item.commitmentKind === kind).length;
-  const next = items.find((item) => item.kind !== "due" && item.start >= toNaiveIso(new Date()));
+  const next = items.find((item) => item.kind !== "due" && item.start >= toNaiveIso(campusNow()));
   const parts = [
     count("class") ? `${count("class")} class${count("class") === 1 ? "" : "es"}` : "",
     count("training") ? `${count("training")} training` : "",
     count("competition") ? plural(count("competition"), "game") : "",
+    count("travel") ? plural(count("travel"), "trip") : "",
+    count("other") ? plural(count("other"), "other event") : "",
     count("exam") ? plural(count("exam"), "exam") : "",
     items.some((item) => item.kind === "session") ? plural(items.filter((item) => item.kind === "session").length, "study block") : "",
     items.some((item) => item.kind === "due") ? plural(items.filter((item) => item.kind === "due").length, "deadline") : "",
@@ -300,7 +303,7 @@ function DayPills({ items, cardsDue }: { items: AgendaItem[]; cardsDue: number }
 }
 
 export function TodayPage() {
-  const now = useMemo(() => new Date(), []);
+  const now = useCampusNow();
   const from = startOfDay(now);
   const overview = useQuery({ queryKey: ["overview"], queryFn: () => request<SubjectDetail[]>("/overview") });
   const current = useQuery({

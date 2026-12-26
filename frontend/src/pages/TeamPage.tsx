@@ -271,7 +271,7 @@ function AnnouncementRow({ item }: { item: Announcement }) {
         ...(draft.link.trim() ? { link: draft.link } : { clear_link: true }),
       }),
     onSuccess: async () => {
-      await invalidate("announcements");
+      await invalidate("announcements", "notifications");
       toast("Saved");
       setEditing(false);
     },

@@ -15,7 +15,8 @@ import {
   errorMessage,
   useInvalidate,
 } from "../components/ui";
-import { post, type ActivityStart, type SubmitResult } from "../lib/api";
+import { useMe } from "../lib/auth";
+import { ApiError, post, type ActivityStart, type SubmitResult } from "../lib/api";
 
 function Materials({ items }: { items: ActivityStart["materials"] }) {
   if (items.length === 0) {
@@ -68,6 +69,8 @@ function ReviewDone({ recommendationId }: { recommendationId: number }) {
 
 export function ActivityPage() {
   const { recommendationId } = useParams();
+  const user = useMe().data;
+  const draftKey = `activity:${user?.id}:${recommendationId}`;
   const navigate = useNavigate();
   const invalidate = useInvalidate();
   const [skipError, setSkipError] = useState<string | null>(null);
@@ -84,6 +87,7 @@ export function ActivityPage() {
   const skip = useMutation({
     mutationFn: () => post(`/recommendations/${recommendationId}/skip`),
     onSuccess: async () => {
+      try { sessionStorage.removeItem(draftKey); } catch { /* Storage disabled. */ }
       await invalidate("recommendation", "schedule", "progress");
       navigate("/today", { replace: true });
     },
@@ -93,6 +97,15 @@ export function ActivityPage() {
     setFinished(true);
     void invalidate("recommendation", "schedule", "progress", "overview", "topic", "subject", "notifications", "quick-review-preview");
   };
+
+  if (activity.error instanceof ApiError && activity.error.code === "activity_unavailable") {
+    return (
+      <div className="space-y-4">
+        <p role="status">{activity.error.message}</p>
+        <LinkButton to="/today">Back to today</LinkButton>
+      </div>
+    );
+  }
 
   return (
     <QueryBoundary query={activity} loadingLabel="Starting activity">
@@ -115,6 +128,7 @@ export function ActivityPage() {
             <ReviewDone recommendationId={recommendation.id} />
           ) : (
             <QuestionRunner
+              draftKey={draftKey}
               questions={questions}
               submit={(answers) => post<SubmitResult>(`/recommendations/${recommendation.id}/submit`, { answers })}
               onFinished={refresh}

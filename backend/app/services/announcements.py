@@ -68,6 +68,9 @@ def update(db: Session, announcement_id: int, payload: AnnouncementPatch) -> Ann
     elif payload.link is not None:
         announcement.link = payload.link
     announcement.updated_at = now_local()
+    for alert in db.scalars(select(Notification).where(Notification.event_key == event_key(announcement.id))):
+        alert.title = announcement.title
+        alert.body = announcement.body if len(announcement.body) <= 300 else f"{announcement.body[:297]}..."
     db.commit()
     return announcement
 

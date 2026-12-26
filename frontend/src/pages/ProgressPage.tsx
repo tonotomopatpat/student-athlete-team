@@ -1,3 +1,4 @@
+import { useCampusNow } from "../lib/useCampusNow";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link } from "react-router-dom";
@@ -111,7 +112,7 @@ function Topics({ topics }: { topics: ProgressTopic[] }) {
   );
 }
 
-const STATUS_LABEL = { completed: "Done", skipped: "Skipped", started: "Started", pending: "Pending" } as const;
+const STATUS_LABEL = { completed: "Done", skipped: "Skipped", cancelled: "Cancelled", started: "Started", pending: "Pending" } as const;
 
 function History() {
   const history = useQuery({ queryKey: ["recommendation", "history"], queryFn: () => request<Recommendation[]>("/recommendations?limit=10") });
@@ -144,7 +145,7 @@ function History() {
 }
 
 function WeekLoad() {
-  const weeks = lastWeeks(new Date(), 8);
+  const weeks = lastWeeks(useCampusNow(), 8);
   const range = `start=${toNaiveIso(weeks[0])}&end=${toNaiveIso(addDays(weeks[weeks.length - 1], 7))}`;
   const load = useQuery({
     queryKey: ["week-load", range],

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700">
+  <title>Taekwondo contest area, octagon marked</title>
+  <g fill="none" stroke="#8a8d93" stroke-opacity="0.3" stroke-width="2">
+    <rect x="490" y="130" width="440" height="440" vector-effect="non-scaling-stroke"/>
+    <path d="M670 335 V365" vector-effect="non-scaling-stroke"/>
+    <path d="M750 335 V365" vector-effect="non-scaling-stroke"/>
+    <path d="M700 350 H720" vector-effect="non-scaling-stroke"/>
+  </g>
+  <g fill="none" stroke="#c8243c" stroke-width="3">
+    <polygon points="637.1,174 782.9,174 886,277.1 886,422.9 782.9,526 637.1,526 534,422.9 534,277.1" vector-effect="non-scaling-stroke"/>
+  </g>
+</svg>

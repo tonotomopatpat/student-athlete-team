@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700">
+  <title>Cheer floor with a pyramid formation</title>
+  <g fill="none" stroke="#8a8d93" stroke-opacity="0.3" stroke-width="2" vector-effect="non-scaling-stroke">
+    <rect x="420" y="110" width="560" height="480" vector-effect="non-scaling-stroke"/>
+    <path d="M500 110 V590" stroke-dasharray="2 10" vector-effect="non-scaling-stroke"/>
+    <path d="M580 110 V590" stroke-dasharray="2 10" vector-effect="non-scaling-stroke"/>
+    <path d="M660 110 V590" stroke-dasharray="2 10" vector-effect="non-scaling-stroke"/>
+    <path d="M740 110 V590" stroke-dasharray="2 10" vector-effect="non-scaling-stroke"/>
+    <path d="M820 110 V590" stroke-dasharray="2 10" vector-effect="non-scaling-stroke"/>
+    <path d="M900 110 V590" stroke-dasharray="2 10" vector-effect="non-scaling-stroke"/>
+    <circle cx="560" cy="470" r="11" vector-effect="non-scaling-stroke"/>
+    <circle cx="620" cy="430" r="11" vector-effect="non-scaling-stroke"/>
+    <circle cx="680" cy="390" r="11" vector-effect="non-scaling-stroke"/>
+    <circle cx="800" cy="390" r="11" vector-effect="non-scaling-stroke"/>
+    <circle cx="860" cy="430" r="11" vector-effect="non-scaling-stroke"/>
+    <circle cx="920" cy="470" r="11" vector-effect="non-scaling-stroke"/>
+    <circle cx="740" cy="430" r="11" vector-effect="non-scaling-stroke"/>
+    <path d="M680 390 L740 300 L800 390" vector-effect="non-scaling-stroke"/>
+  </g>
+  <g fill="none" stroke="#c8243c" stroke-width="3" vector-effect="non-scaling-stroke">
+    <circle cx="740" cy="290" r="13" vector-effect="non-scaling-stroke"/>
+  </g>
+</svg>

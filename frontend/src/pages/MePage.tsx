@@ -36,6 +36,7 @@ function SettingsForm({ user }: { user: User }) {
       }),
     onSuccess: (updated) => {
       client.setQueryData(["me"], updated);
+      void client.invalidateQueries({ queryKey: ["notifications"] });
       void client.invalidateQueries({ queryKey: ["schedule"] });
       void client.invalidateQueries({ queryKey: ["recommendation"] });
       toast("Settings saved");

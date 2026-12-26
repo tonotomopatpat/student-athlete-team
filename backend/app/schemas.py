@@ -1,5 +1,6 @@
 from datetime import date, datetime
 from typing import Annotated, Literal
+from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, StringConstraints, field_validator, model_validator
 
@@ -355,6 +356,7 @@ class AnswerIn(BaseModel):
 
 
 class SubmitIn(BaseModel):
+    attempt_id: UUID | None = None
     topic_id: int
     # "quick" is a quick review from Today (feature 18); it updates mastery like "self".
     context: Literal["diagnostic", "self", "quick"]
