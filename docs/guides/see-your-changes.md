@@ -140,7 +140,7 @@ cd ~/Desktop/thesis/student-athlete/backend && db=$(.venv/bin/python -m scripts.
 
 It ends with `Database schema is up to date.` Then start the backend (3.2).
 
-If a [run card](../runbook/README.md) covers that update, follow the card instead.
+Keep the backup until you have verified the updated app.
 
 ---
 

@@ -1,4 +1,4 @@
-"""Training commands, run by the user: python -m app.lm <command>. See docs/runbook/ for when to run each."""
+"""Training commands, run by the user: python -m app.lm <command>. Use python -m app.lm --help for commands."""
 
 import argparse
 import json

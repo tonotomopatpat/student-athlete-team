@@ -1,6 +1,6 @@
 # How to start the app (Mac)
 
-This starts the app itself (backend + frontend) so you can open it in your browser and use it. It does **not** touch the transformer or any training. That lives in `docs/runbook/`.
+This starts the app itself (backend + frontend) so you can open it in your browser and use it. It does **not** touch the transformer or any training.
 
 The app has two parts, and both must be running at the same time:
 

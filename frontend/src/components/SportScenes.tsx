@@ -16,7 +16,7 @@ import volleyballNet from "../assets/scenes/volleyball-net.svg";
 import { ChevronLeftIcon, ChevronRightIcon, PauseIcon, PlayIcon } from "./Icons";
 
 /* The sign-in pages open on Arellano's sports (feature 19). The drawings are in src/assets/scenes.
-   Each caption is a senior NCAA result; the sources are in docs/features/19-sign-in-scenes.md. */
+   Each caption links to its sources below. */
 
 interface Source {
   label: string;
